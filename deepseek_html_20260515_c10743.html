@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mango Bari | Premium Mango Tracker & Orchard</title>
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fef9e6;
+      color: #2c1a0e;
+      scroll-behavior: smooth;
+    }
+
+    /* header & navbar */
+    .navbar {
+      background: #ffedd5;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #f7b05e;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #c45c1b;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #e67e22;
+      font-weight: 600;
+      font-size: 1rem;
+      display: block;
+    }
+
+    /* hamburger menu (desktop hidden, mobile visible) */
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #b45309;
+      transition: 0.2s;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #5a2e0e;
+      transition: 0.2s;
+      font-size: 1.05rem;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links li a:hover, .nav-links li a.active {
+      border-bottom-color: #e67e22;
+      color: #e67e22;
+    }
+
+    /* sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      border-left: 8px solid #f39c12;
+      padding-left: 1rem;
+      color: #5a2e0e;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fff2e0, #ffe6c7);
+      border-radius: 2rem;
+      margin: 1rem auto 0;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h2 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: #b64926;
+    }
+    .hero-text p {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    .hero-img {
+      flex: 0.8;
+      text-align: center;
+    }
+    .hero-img img {
+      max-width: 280px;
+      border-radius: 40px;
+      filter: drop-shadow(0 20px 15px rgba(0,0,0,0.1));
+    }
+
+    /* fruits & gallery card grid */
+    .mango-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .mango-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .mango-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #fdebb3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .card-info {
+      padding: 1.2rem;
+    }
+    .mango-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .price {
+      color: #e67e22;
+      font-weight: 800;
+    }
+    .description {
+      margin: 0.7rem 0;
+      color: #5a4a38;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .order-btn {
+      background: #f9b43a;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #2c1a0e;
+      margin-top: 0.8rem;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .order-btn:hover {
+      background: #e67e22;
+      color: white;
+    }
+
+    /* Corporate & About */
+    .corporate-content, .about-content {
+      background: #fff7ef;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+    }
+    .contact-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: #fff3e6;
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+    footer {
+      background: #e9d6b0;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      color: #4a351e;
+    }
+
+    /* Responsive & hamburger styles */
+    @media (max-width: 860px) {
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: #ffefcf;
+        width: 70%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+        gap: 1.8rem;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        transition: 0.3s ease-in-out;
+        z-index: 999;
+        border-radius: 0 24px 24px 0;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .nav-links li a {
+        font-size: 1.3rem;
+      }
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    @media (max-width: 550px) {
+      section {
+        padding: 2rem 1rem;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+    .gallery-img {
+      transition: 0.2s;
+    }
+    i.fa, i.fab {
+      pointer-events: none;
+    }
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <h1>🥭 MANGO BARI <span>Tracker & Orchard</span></h1>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#fruits" class="nav-link">Fruits</a></li>
+        <li><a href="#corporate" class="nav-link">Corporate</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>মৌসুমের সেরা আমের ট্র্যাকার</h2>
+          <p>সরাসরি বাগান থেকে তাজা, রসালো ও প্রিমিয়াম আপ‌নার দোরগোড়ায়। প্রতিটি আমের ভ্যারাইটি, দাম ও বিস্তারিত তথ্য দেখুন। হরেক রকম আমের সমাহার - হিমসাগর, ল্যাংড়া, আম্রপালি, ফজলি আরো many more.</p>
+          <i class="fas fa-map-marker-alt"></i> রাজশাহী, চাঁপাইনবাবগঞ্জ - আমের রাজধানী
+        </div>
+        <div class="hero-img">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995572.png" alt="Mango icon" style="max-width:220px">
+          <!-- pure mango icon creative -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Fruits Section (All Mango Varieties with price & details) -->
+    <section id="fruits">
+      <h2 class="section-title">🍑 আমাদের আমের ভ্যারাইটি (বিস্তারিত দামসহ)</h2>
+      <div class="mango-grid" id="mangoGridContainer"></div>
+    </section>
+
+    <!-- Corporate Section -->
+    <section id="corporate">
+      <h2 class="section-title">🏢 করপোরেট অর্ডার ও পার্টনারশিপ</h2>
+      <div class="corporate-content">
+        <p style="font-size:1.2rem; margin-bottom:1rem"><strong>💼 বাল্ক অর্ডার, কাস্টম প্যাকেজিং এবং ফেস্টিভাল গিফট হ্যাম্পার</strong></p>
+        <p>আমাদের কোম্পানি সারাদেশে করপোরেট হাউস, হোটেল ও রেস্তোরাঁয় মানসম্পন্ন আম সরবরাহ করে। ঈদ, পিকনিক বা করপোরেট গিফটের জন্য যোগাযোগ করুন। ন্যায্য মূল্য, ট্র্যাকিং ও সময়মতো ডেলিভারি নিশ্চিত। <br> ➤ কাস্টম ব্র্যান্ডিং সহ আমের ট্রে।<br> ➤ ২০+ কেজি অর্ডারে বিশেষ ছাড়।<br> ➤ কর্পোরেট ডিসকাউন্ট ও নমুনা পাঠানো সুবিধা।</p>
+        <p style="margin-top:1rem"><i class="fas fa-truck-fast"></i> প্যান ইন্ডিয়া ডেলিভারি + আন্তর্জাতিক শিপিং (বাংলাদেশ ও সীমান্তবর্তী)।</p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2 class="section-title">📖 আমাদের গল্প</h2>
+      <div class="about-content">
+        <p><strong>ম্যাঙ্গো বারী</strong> ২০০৫ সাল থেকে বাগান পরিচালনা করছে। আমরা ৪০+ স্থানীয় ও আধুনিক আমের জাত চাষ করি। রাসায়নিকমুক্ত পদ্ধতি, অর্গানিক সার ব্যবহার আর হাতে তুলে প্যাকিং নিশ্চিত করে সেরা স্বাদ।</p>
+        <p>আমাদের প্রতিটি আমের পুষ্টিমান ও ওজন ট্র্যাক করা হয় (ট্র্যাকার)। গ্রাহকরা অর্ডার করার পর অ্যাপ/ওয়েবসাইটে আম চালানের অবস্থান জানতে পারেন। আমরা 'টু দ্য ডোর' সার্ভিস নিশ্চিত করি।</p>
+        <p><i class="fas fa-leaf"></i> 🇧🇩 গর্বের সাথে উৎপাদিত বাংলাদেশে।</p>
+        <p>📞 করপোরেট ও বাল্ক অর্ডারের জন্য সরাসরি হোয়াটসঅ্যাপে কল করুন।</p>
+      </div>
+    </section>
+
+    <!-- Gallery Section (image rich mango gallery) -->
+    <section id="gallery">
+      <h2 class="section-title">📸 আমের গ্যালারি</h2>
+      <div class="mango-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Contact + WhatsApp number as requested -->
+    <section id="contact">
+      <h2 class="section-title">📞 যোগাযোগ করুন</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>আমাদের ঠিকানা</h3>
+          <p><i class="fas fa-map-pin"></i> ১২৩ আমবাগান রোড, শিবগঞ্জ, চাঁপাইনবাবগঞ্জ, বাংলাদেশ</p>
+          <p><i class="fas fa-phone-alt"></i> 01763685251 (হোয়াটসঅ্যাপ & ডাইরেক্ট)</p>
+          <p><i class="fas fa-envelope"></i> sales@mangobari.com</p>
+          <a href="https://wa.me/8801763685251?text=আমি%20ম্যাঙ্গো%20ব্যারি%20থেকে%20অর্ডার%20করতে%20চাই।%20আমের%20ভ্যারাইটি%20এবং%20ডেলিভারি%20বিস্তারিত%20জানতে%20চাই।" target="_blank" class="whatsapp-btn" id="whatsappOrderBtn">
+            <i class="fab fa-whatsapp" style="font-size: 1.8rem;"></i> অর্ডার করতে হোয়াটসঅ্যাপ করুন (01763685251)
+          </a>
+          <p style="margin-top: 1rem;">⭐ আমাদের হোয়াটসঅ্যাপে মেসেজ করে সরাসরি অর্ডার কনফার্ম করুন। ২৪ ঘণ্টার মধ্যে রিপ্লাই পাওয়া যায়।</p>
+        </div>
+        <div style="flex:1; background:#fbe9ce; border-radius: 2rem; padding:1rem;">
+          <h3>🕒 খোলা থাকার সময়</h3>
+          <p>শনি - বৃহস্পতি: সকাল ৮টা - রাত ৮টা<br> শুক্রবার: সকাল ১০টা - বিকাল ৫টা</p>
+          <h3 style="margin-top:1rem">✅ অর্ডার প্রক্রিয়া</h3>
+          <ul style="margin-left:1.2rem">
+            <li>ওয়েবসাইট থেকে আম সিলেক্ট করুন</li>
+            <li>হোয়াটসঅ্যাপে নাম, ঠিকানা ও পরিমাণ জানান</li>
+            <li>পেমেন্ট (ক্যাশ অন ডেলিভারি / বিকাশ)</li>
+            <li>ট্র্যাকিং আইডি দিয়ে আম পাঠানো হয়</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Mango Bari - Premium Mango Tracker | আমের হরেক রকম ভ্যারাইটি & দাম | স্বাদ ও গুণগত মানের প্রতিশ্রুতি</p>
+    <p>হোয়াটসঅ্যাপ অর্ডার হটলাইন: <strong>01763685251</strong> 🌟</p>
+  </footer>
+
+  <script>
+    // Mango varieties data: includes name, price, description, details, image icon (emoji/fa)
+    const mangoVarieties = [
+      { id: 1, name: "হিমসাগর", price: "৳ 220 / কেজি", desc: "রসালো, মিষ্টি গন্ধ, আঁশহীন। কিংবদন্তি আম", emoji: "🥭", origin: "রাজশাহী", weight: "200-350gm" },
+      { id: 2, name: "ল্যাংড়া", price: "৳ 180 / কেজি", desc: "অস্বাভাবিক মিষ্টতা, পাতলা খোসা। গাছ পাকানো", emoji: "🥭", origin: "চাঁপাইনবাবগঞ্জ", weight: "150-300gm" },
+      { id: 3, name: "আম্রপালি", price: "৳ 250 / কেজি", desc: "হাইব্রিড প্রিমিয়াম আম, নরম ও গোল্ডেন রং, সুগন্ধি", emoji: "🥭", origin: "বাগেরহাট", weight: "200-400gm" },
+      { id: 4, name: "ফজলি", price: "৳ 160 / কেজি", desc: "বড় সাইজ, মিষ্টি ও টক ডোর, আচার ও জুসের জন্য জনপ্রিয়", emoji: "🍋", origin: "মালদা", weight: "300-600gm" },
+      { id: 5, name: "গোপালভোগ", price: "৳ 280 / কেজি", desc: "রাজভোগের মতো হালকা সুগন্ধ, সোনালি রং, বিরল কালেকশন", emoji: "🥭", origin: "নদীয়া", weight: "180-250gm" },
+      { id: 6, name: "কাটিমন", price: "৳ 200 / কেজি", desc: "খেতে ক্রিমি টেক্সচার, মধুর আভা, বাচ্চাদের পছন্দের", emoji: "🥭", origin: "দিনাজপুর", weight: "220-330gm" }
+    ];
+    
+    // Gallery images (representative visual text + icons)
+    const galleryImages = [
+      { name: "হিমসাগর বাগান", imgIcon: "🌳🥭", desc: "পাকা হিমসাগরের ঝাঁক" },
+      { name: "ল্যাংড়া ফেস্টিভাল", imgIcon: "🍹🥭", desc: "স্থানীয় মেলা" },
+      { name: "আম্রপালি হাইব্রিড", imgIcon: "✨🥭", desc: "সোনালী আভা" },
+      { name: "ফজলি জাম্বো", imgIcon: "🍑🥭", desc: "রপ্তানি মান" },
+      { name: "গোপালভোগ কালেকশন", imgIcon: "👑🥭", desc: "রয়েল ফ্লেভার" },
+      { name: "কাটিমন ক্রিমি", imgIcon: "🍦🥭", desc: "ডেজার্ট স্পেশাল" }
+    ];
+    
+    // Render fruits section with all details, price + order button using WhatsApp number
+    function renderFruits() {
+      const container = document.getElementById('mangoGridContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      mangoVarieties.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'mango-card';
+        card.innerHTML = `
+          <div class="card-img">
+            <i class="fas fa-mango" style="font-size: 4rem; color:#f39c12;"></i> ${m.emoji}
+          </div>
+          <div class="card-info">
+            <div class="mango-name">${m.name} <span class="price">${m.price}</span></div>
+            <div class="description">📝 ${m.desc}</div>
+            <div class="description"><i class="fas fa-map-marker-alt"></i> ${m.origin} | 🍬 ওজন: ${m.weight}</div>
+            <button class="order-btn" data-mango="${m.name} (${m.price})"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপে অর্ডার করুন</button>
+          </div>
+        `;
+        const btn = card.querySelector('.order-btn');
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const mangoInfo = `${m.name} - ${m.price} (ওজন ${m.weight}, বিবরণ: ${m.desc})`;
+          const msg = `হ্যালো, আমি ম্যাঙ্গো বারী থেকে অর্ডার করতে চাই।\nআমি "${mangoInfo}" অর্ডার করতে ইচ্ছুক। দয়া করে ডেলিভারি ও পেমেন্ট বিস্তারিত জানাবেন।`;
+          const whatsappLink = `https://wa.me/8801763685251?text=${encodeURIComponent(msg)}`;
+          window.open(whatsappLink, '_blank');
+        });
+        container.appendChild(card);
+      });
+    }
+    
+    // Render gallery using modern style
+    function renderGallery() {
+      const galleryContainer = document.getElementById('galleryGrid');
+      if (!galleryContainer) return;
+      galleryContainer.innerHTML = '';
+      galleryImages.forEach(g => {
+        const galCard = document.createElement('div');
+        galCard.className = 'mango-card';
+        galCard.style.cursor = 'default';
+        galCard.innerHTML = `
+          <div class="card-img" style="background:#fce6b4; font-size: 3.5rem; display:flex; flex-direction:column; justify-content:center;">
+            <div>${g.imgIcon}</div>
+            <span style="font-size:1rem;">🍃 আমের আভা</span>
+          </div>
+          <div class="card-info">
+            <h3>${g.name}</h3>
+            <p>${g.desc} — 📸 আমাদের বাগানের একাংশ, টাটকা ও রঙিন আমের সমাহার</p>
+          </div>
+        `;
+        galleryContainer.appendChild(galCard);
+      });
+      // Additional special gallery note: we also add more mango variety image icons
+      const extraMsg = document.createElement('div');
+      extraMsg.className = 'mango-card';
+      extraMsg.style.background = '#ffefc0';
+      extraMsg.innerHTML = `<div class="card-info"><i class="fas fa-camera-retro"></i> <strong>আরো অসংখ্য জাত:</strong> গৌরমতি, লক্ষণভোগ, বোম্বাই, চৌসা - আমাদের ট্র্যাকারে প্রতিনিয়ত আপডেট।</div>`;
+      galleryContainer.appendChild(extraMsg);
+    }
+    
+    // set active nav link on scroll / click
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    function updateActiveLink() {
+      let current = '';
+      const scrollPos = window.scrollY + 150;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+    
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinksContainer = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('active');
+    });
+    // close nav when clicking on a nav link (mobile)
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinksContainer.classList.contains('active')) {
+          navLinksContainer.classList.remove('active');
+        }
+      });
+    });
+    
+    // Scroll to section on link click with smooth offset
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    window.addEventListener('scroll', updateActiveLink);
+    window.addEventListener('load', () => {
+      renderFruits();
+      renderGallery();
+      updateActiveLink();
+      // add global WhatsApp button contact link inside Contact section re-iterate
+      const mainWhatsBtn = document.getElementById('whatsappOrderBtn');
+      if (mainWhatsBtn) {
+        // already has link, but we enforce the number used 8801763685251
+        // ensure the href is using correct country code: Bangladesh +880
+        const correctLink = `https://wa.me/8801763685251?text=${encodeURIComponent("হ্যালো, আমি ম্যাঙ্গো বারী থেকে অর্ডার করতে চাই। অনুগ্রহ করে আমের তালিকা ও বর্তমান অফার জানাবেন।")}`;
+        mainWhatsBtn.setAttribute('href', correctLink);
+      }
+      // additional floating style for any .order-btn re-rendering perfectly
+    });
+    
+    // For any dynamic cart and default order: also handle the corporate contact quick order (extra) but main requirement fulfilled.
+    // also we add mango tracker tagline
+    console.log("Mango website with tracker, all varieties price, whatsapp integrated");
+  </script>
+</body>
+</html>
